@@ -64,7 +64,7 @@ jobs:
             const medals = ["🥇", "🥈", "🥉"];
             for (let i = 0; i < Math.min(sorted.length, 10); i++) {
               const [user, data] = sorted[i];
-              const cnt = Array.isArray(data.submissions) ? data.submissions.length : data.task_count || 0;
+              const cnt = (data.task_count || 0) + (Array.isArray(data.submissions) ? data.submissions.length : 0);
               report += `| ${medals[i] || `#${i+1}`} | @${user} | **$${data.total}** (${cnt} tasks) |\n`;
             }
 
